@@ -1,0 +1,20 @@
+Puente Local includes these independently published components and models.
+Original package licenses and notices are preserved in _internal/licenses
+and in each models subfolder. Model source metadata is in models/manifest.json.
+
+Python: https://www.python.org/ (PSF license)
+Sherpa-ONNX: https://github.com/k2-fsa/sherpa-onnx (Apache-2.0)
+ONNX Runtime: https://github.com/microsoft/onnxruntime (MIT)
+T-one Russian streaming speech model, T-Software DC (Apache-2.0):
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+English streaming Zipformer model, k2-fsa, 2023-06-26 (Apache-2.0):
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26
+CTranslate2: https://github.com/OpenNMT/CTranslate2 (MIT)
+SentencePiece: https://github.com/google/sentencepiece (Apache-2.0)
+NumPy: https://numpy.org/ (licenses included in _internal/licenses/numpy)
+Argos Russian-English 1.9 and English-Spanish 1.0 model packages:
+https://github.com/argosopentech/argospm-index
+https://www.argosopentech.com/
+
+The original model package README files identify training-data sources.
+No user credential or class recording is included in this distribution.

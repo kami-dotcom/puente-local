@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Puente · Tu clase, en tu idioma</title>
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Puente, inicio"><span class="brand-mark">п</span> puente<span class="brand-dot">.</span></a>
+    <div class="sidebar-label">TU ESPACIO DE ESCUCHA</div>
+    <div class="nav-current"><span>◉</span> Sesión en vivo <span class="tiny-badge">BETA</span></div>
+    <button id="connection-open" class="nav-button"><span>⌘</span> Sugerencias y uso <span id="connection-dot" class="dot"></span></button>
+    <div class="sidebar-note"><span class="note-symbol">↔</span><h3>Una conversación.<br>Dos idiomas.</h3><p id="language-description">Escucha en ruso. Comprende en español. Encuentra las palabras para responder.</p></div>
+    <div class="sidebar-bottom"><span class="dot teal"></span> Audio y traducción en tu PC<br><small>La sesión permanece en esta ventana.</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>ASISTENTE PARA CLASES Y REUNIONES</span><button id="connection-top" class="connection-chip"><span class="dot"></span><span id="connection-label">Cargando modelos…</span></button></header>
+    <section class="heading"><div><p class="eyebrow">MENOS BARRERAS, MÁS CONVERSACIÓN</p><h1>Sigue el hilo.</h1><p id="language-heading">Tu clase en ruso, con claridad en español.</p></div><button class="button secondary" id="export" disabled>↗ &nbsp; Exportar sesión</button></section>
+    <section class="session-controls" aria-label="Controles de la sesión">
+      <div class="language-pair"><span id="source-language-code" class="language-code">RU</span><div class="language-choice"><label for="source-language">Idioma de origen</label><select id="source-language"><option value="ru" selected>Ruso</option><option value="en">Inglés</option></select></div><span class="arrow">→</span><span class="language-code destination">ES</span><div><strong>Español</strong><small>Tu traducción</small></div></div>
+      <div class="capture-settings"><label for="source">Fuente de audio</label><select id="source"><option value="system">Audio del PC</option><option value="both">PC + micrófono</option><option value="microphone">Solo micrófono</option></select></div>
+      <div class="capture-settings"><label for="interval">Modo de traducción</label><select id="interval" aria-describedby="mode-hint"><option value="auto">Automático · local</option></select></div>
+      <button id="start" class="button primary">● &nbsp; Empezar a escuchar</button>
+    </section>
+    <p id="mode-hint" class="mode-hint">Activa la escucha una vez. Los subtítulos se actualizan mientras hablas y se corrigen al completar la frase. Sin cuotas de traducción.</p>
+    <div class="session-line"><div><span id="recording-dot" class="dot"></span><span id="session-state">Listo para una nueva sesión</span><span class="line-divider">/</span><span id="timer">00:00</span></div><div class="level-wrap"><label for="level">Nivel de audio</label><meter id="level" min="0" max="1" value="0"></meter></div></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="pending-bar" class="pending-bar" hidden><span id="pending-label"></span><button id="retry" class="button small">Reintentar pendientes</button></div>
+    <section class="workspace">
+      <div class="transcript-panel panel">
+        <div class="panel-heading"><div><span class="section-icon">≋</span><h2>La conversación</h2></div><span id="fragment-count" class="muted">0 fragmentos</span></div>
+        <div class="column-labels"><span id="source-column-label">RU &nbsp; TRANSCRIPCIÓN ORIGINAL</span><span>ES &nbsp; TRADUCCIÓN</span></div>
+        <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions text">
+          <div id="empty-state" class="empty-state"><div class="wave-art" aria-hidden="true">▂ ▅ ▃ █ ▆ ▂ ▄ ▇ ▃ ▅ ▂</div><h3>Habla. Puente te sigue.</h3><p>Elige «Solo micrófono» para hablar o «Audio del PC» para tu clase.<br>Activa la escucha una vez: cada frase se traducirá automáticamente.</p><button id="sample" class="button secondary small">Probar con una frase en ruso →</button><span class="empty-hint">Prueba local, sin activar el micrófono.</span></div>
+        </div>
+        <details class="manual"><summary id="manual-summary">Introducir o corregir texto en ruso</summary><form id="text-form"><label id="manual-label" class="sr-only" for="manual-text">Texto en ruso</label><textarea id="manual-text" lang="ru" maxlength="3000" rows="3" placeholder="Escribe aquí una frase en ruso…"></textarea><button class="button primary small" id="translate-text">Traducir texto</button></form></details>
+      </div>
+      <aside class="answers-panel panel"><div class="panel-heading"><div><span class="section-icon">✦</span><h2>Tu próxima respuesta</h2></div></div><p class="answers-description">Ideas para participar, a tu ritmo. <label class="ai-toggle"><input id="enable-ai" type="checkbox"> Activar sugerencias con Groq</label><small id="ai-status">Groq opcional · sin conectar</small></p><div id="answers" aria-live="polite"><div class="answer-empty"><div class="quote-mark">“</div><h3>Espacio para tus ideas</h3><p id="answers-language-hint">Conecta Groq y activa las sugerencias si quieres ayuda para responder en ruso y español.</p><span class="subtle-label">TÚ ELIGES QUÉ RESPONDER</span></div></div><div class="answer-footnote">Las sugerencias pueden equivocarse. Revísalas antes de usarlas.</div></aside>
+    </section>
+    <section class="context-section"><div><span class="section-icon">⌁</span><div><h3>Un poco de contexto ayuda.</h3><p>Materia, tema o términos que podrían aparecer en la conversación.</p></div></div><label class="sr-only" for="topic">Contexto de la clase o reunión</label><input id="topic" maxlength="400" placeholder="Ej.: clase de física, energía y movimiento…"></section>
+    <footer><span>Audio y traducción locales. Las sugerencias opcionales envían texto a Groq.</span><button id="clear" class="text-button">Nueva sesión</button></footer>
+  </main>
+  <dialog id="connection-dialog" aria-labelledby="dialog-title"><form id="connection-form"><div class="dialog-top"><span class="eyebrow">CONFIGURACIÓN</span><button type="button" id="connection-close" class="icon-button" aria-label="Cerrar conexión">×</button></div><h2 id="dialog-title">Sugerencias opcionales.</h2><p>Usa una clave de <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Groq Console ↗</a>. Si activas las sugerencias, se enviarán el texto transcrito y el contexto a su API. El audio y la traducción siguen en tu PC.</p><label for="api-key">Clave API</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Pega tu clave de Groq"><small>Se conserva en memoria hasta cerrar el servidor. No se guarda en archivos.</small><button id="connect" class="button primary" type="submit">Comprobar conexión</button><p id="connection-result" class="connection-result" role="status"></p><div class="usage-box"><h3>Uso de esta aplicación · hoy UTC</h3><dl><div><dt>Audio enviado · historial</dt><dd id="usage-audio">0 min</dd></div><div><dt>Solicitudes de texto</dt><dd id="usage-requests">0</dd></div><div><dt>Tokens consumidos</dt><dd id="usage-tokens">0</dd></div></dl><p>Solo cuenta llamadas a Groq, incluidas otras sesiones de Puente. La traducción local no consume esta cuota. La cuota real depende de tu cuenta. Usa el plan Free si quieres mantener la prueba gratuita.</p><a href="https://console.groq.com/settings/limits" target="_blank" rel="noreferrer">Ver cuotas de mi cuenta ↗</a></div><button id="disconnect" type="button" class="text-button">Olvidar clave</button></form></dialog>
+</body>
+</html>

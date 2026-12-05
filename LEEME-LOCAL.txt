@@ -1,0 +1,39 @@
+PUENTE LOCAL 0.4.0 - RUSO O INGLÉS A ESPAÑOL
+
+1. Conserva toda esta carpeta. Haz doble clic en Puente.exe.
+2. Espera a que aparezca "Local listo" (unos segundos).
+3. Selecciona el idioma de origen: Ruso o Inglés. Luego elige
+   "Solo micrófono", "Audio del PC" o "PC + micrófono".
+4. Pulsa "Empezar a escuchar". Para audio del PC, selecciona la pantalla
+   o pestaña y activa "Compartir audio" en Chrome o Edge.
+5. La escucha continúa hasta que pulses Detener; no hay límite de 20 segundos.
+6. Exporta la sesión antes de cerrar. No se guarda automáticamente el audio
+   ni la conversación. Mantén abierta la ventana pequeña de Puente.
+
+La transcripción y traducción funcionan en el equipo, sin Internet,
+sin clave y sin cuota por hora. Los subtítulos provisionales pueden cambiar.
+Los modelos pequeños pueden equivocarse, especialmente con ruido,
+terminología técnica, expresiones coloquiales o varias voces simultáneas.
+El ruso pasa internamente por inglés; el inglés se traduce directamente
+al español. Revisa el texto original. Detén la escucha antes de cambiar idioma.
+
+SUGERENCIAS DE RESPUESTA (OPCIONALES)
+Abre "Sugerencias y uso", conecta tu propia clave de Groq y activa la
+casilla de sugerencias. Solo entonces se enviarán texto y contexto a Groq.
+Esta función necesita Internet y está sujeta a las cuotas de tu cuenta.
+Las sugerencias aparecen en el idioma seleccionado y en español.
+No se envían ni se dicen automáticamente.
+La clave solo permanece en la memoria del proceso.
+
+REQUISITOS
+Windows de 64 bits y Chrome o Edge para la captura de audio.
+No necesitas instalar Python, CUDA, Ollama ni un modelo grande de chat.
+No se ha validado todavía una clase real completa de dos horas.
+
+Si falta un modelo, extrae nuevamente toda la carpeta. No muevas únicamente
+Puente.exe: necesita las carpetas models y _internal que lo acompañan.
+Para PC + micrófono conviene utilizar auriculares para evitar eco.
+
+Autocomprobación sin Internet (opcional, desde PowerShell en esta carpeta):
+.\Puente.exe --self-test informe.json
+El informe debe indicar "ok": true.
